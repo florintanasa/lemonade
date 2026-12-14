@@ -548,9 +548,10 @@ void check_descriptor_contract() {
               support[0].tier == lemon::BackendTier::Experimental);
     if (support.size() == 1) {
         const auto gpus = support[0].devices.find("amd_gpu");
-        check("Loom supports Strix Halo and the R9700's family",
-              gpus != support[0].devices.end() && gpus->second.size() == 2 &&
-                  gpus->second.count("gfx1151") == 1 && gpus->second.count("gfx120X") == 1);
+        check("Loom supports Strix Point, Strix Halo and the R9700's family",
+              gpus != support[0].devices.end() && gpus->second.size() == 3 &&
+                  gpus->second.count("gfx1150") == 1 && gpus->second.count("gfx1151") == 1 &&
+                  gpus->second.count("gfx120X") == 1);
     }
     check("Loom pulls its own bundles", loom::descriptor.self_manages_downloads);
 }
